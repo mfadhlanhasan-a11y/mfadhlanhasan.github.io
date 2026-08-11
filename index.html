@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Fadhlan Hasan — Portofolio</title>
+<meta name="description" content="Portofolio M. Fadhlan Hasan, mahasiswa Manajemen Bisnis Universitas Gadjah Mada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-soft:#2C3A57;
+    --paper:#FFFFFF;
+    --paper-soft:#F3F3F1;
+    --slate:#5C6470;
+    --brass:#9C7A2E;
+    --teal:#3B6E71;
+    --teal-soft:#E8F0EF;
+    --line:#DCDCD8;
+    --line-strong:#B9B9B4;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--brass); color:#fff;}
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ---- Layout shell ---- */
+  .shell{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .index-rail{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    padding:48px 24px 48px 32px;
+    border-right:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .index-rail .brand{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:40px;
+  }
+  .index-rail nav ul{list-style:none;}
+  .index-rail nav li{margin-bottom:18px;}
+  .index-rail nav a{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate);
+    transition:color .2s ease, transform .2s ease;
+  }
+  .index-rail nav a:hover, .index-rail nav a.active{color:var(--ink);}
+  .index-rail nav a .num{color:var(--brass); font-size:11px;}
+  .index-rail .stamp{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--line-strong);
+    line-height:1.7;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+
+  .main{padding:0 40px;}
+
+  /* ---- Hero ---- */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(160deg, #FFFFFF 0%, #FBF7EE 45%, #EEF4F3 100%);
+    margin:0 -40px 0;
+    padding-left:40px;
+    padding-right:40px;
+  }
+  .hero .eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(38px, 6vw, 62px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    max-width:11ch;
+  }
+  .hero .role{
+    margin-top:18px;
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+  .hero .meta-row{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+  }
+  .hero .meta-row span::before{content:"— "; color:var(--line-strong);}
+  .hero .cta-row{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    padding:12px 20px;
+    border:1px solid var(--ink);
+    display:inline-block;
+    transition:background .2s ease, color .2s ease;
+  }
+  .btn.primary{background:var(--ink); color:#fff;}
+  .btn.primary:hover{background:var(--brass); border-color:var(--brass);}
+  .btn.ghost:hover{background:var(--ink); color:#fff;}
+
+  /* ---- Sections ---- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .section-head .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--brass);
+  }
+  .section-head .tag.teal{color:var(--teal);}
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:26px;
+  }
+
+  .about p{max-width:64ch; color:var(--ink-soft); font-size:15.5px;}
+  .about p + p{margin-top:14px;}
+
+  /* ---- Record entries (experience / org) ---- */
+  .record{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .record:first-of-type{border-top:none;}
+  .record .when{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    padding-top:3px;
+  }
+  .record .who{
+    font-weight:600;
+    font-size:16px;
+    margin-bottom:2px;
+  }
+  .record .where{
+    font-size:13px;
+    color:var(--slate);
+    margin-bottom:4px;
+  }
+  .record .org-desc{
+    font-size:13.5px;
+    color:var(--slate);
+    margin-bottom:10px;
+    max-width:60ch;
+  }
+  .record ul{list-style:none; margin-top:8px;}
+  .record li{
+    position:relative;
+    padding-left:16px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .record li::before{
+    content:"·";
+    position:absolute;
+    left:0;
+    color:var(--brass);
+    font-weight:700;
+  }
+  .record .role-tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--brass);
+    border:1px solid var(--brass);
+    padding:2px 8px;
+    margin-bottom:8px;
+  }
+
+  /* ---- Education ---- */
+  .edu-item{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .edu-item:first-of-type{border-top:none;}
+  .edu-item .when{font-family:var(--mono); font-size:12px; color:var(--slate); padding-top:3px;}
+  .edu-item .school{font-weight:600; font-size:16px;}
+  .edu-item .degree{font-size:13.5px; color:var(--slate); margin-top:2px;}
+  .edu-item .gpa{font-family:var(--mono); font-size:12.5px; color:var(--brass); margin-top:6px;}
+
+  /* ---- Skills ---- */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;}
+  .skill-card{
+    border:1px solid var(--line);
+    padding:14px 16px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .skill-card b{display:block; font-size:12px; color:var(--ink); font-family:var(--mono); margin-bottom:4px;}
+  .achievement{
+    margin-top:28px;
+    padding:16px 18px;
+    border-left:2px solid var(--brass);
+    background:var(--paper-soft);
+    font-size:14px;
+  }
+  .achievement .when{font-family:var(--mono); font-size:11.5px; color:var(--brass); display:block; margin-bottom:4px;}
+
+  /* ---- Gallery ---- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:24px;
+  }
+  .gallery-fig{display:flex; flex-direction:column;}
+  .gallery-item{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--paper-soft);
+  }
+  .gallery-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .gallery-item.no-image img{display:none;}
+  .gallery-item .placeholder{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    height:100%;
+    padding:16px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(135deg, var(--paper-soft) 0 10px, #ECEBE6 10px 20px);
+  }
+  .gallery-item.no-image .placeholder{display:flex;}
+  .gallery-item .placeholder .plus{
+    font-family:var(--serif);
+    font-size:26px;
+    color:var(--teal);
+    line-height:1;
+  }
+  .gallery-item .placeholder .path{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--slate);
+    background:var(--paper);
+    padding:3px 7px;
+    border:1px solid var(--line-strong);
+  }
+  .gallery-caption{margin-top:10px; font-size:13px; color:var(--ink-soft);}
+  .gallery-caption b{display:block; font-size:13.5px; color:var(--ink); margin-bottom:2px;}
+  .gallery-note{
+    margin-top:28px;
+    padding:14px 18px;
+    border-left:2px solid var(--teal);
+    background:var(--teal-soft);
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .gallery-note code{font-family:var(--mono); font-size:12px; background:var(--paper); padding:1px 6px; border:1px solid var(--line-strong);}
+
+  /* ---- Contact ---- */
+  .contact-grid{display:flex; flex-wrap:wrap; gap:14px;}
+  .contact-card{
+    border:1px solid var(--line);
+    padding:18px 20px;
+    flex:1 1 220px;
+    transition:border-color .2s ease;
+  }
+  .contact-card:hover{border-color:var(--ink);}
+  .contact-card .label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:6px;}
+  .contact-card .value{font-size:14.5px; font-weight:500;}
+
+  footer{
+    padding:32px 0 60px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--line-strong);
+  }
+
+  /* ---- Reveal animation ---- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .index-rail{
+      position:sticky; top:0; height:auto;
+      flex-direction:row; align-items:center; justify-content:space-between;
+      padding:16px 20px;
+      border-right:none; border-bottom:1px solid var(--line);
+      background:var(--paper); z-index:10;
+      overflow-x:auto;
+    }
+    .index-rail .brand{margin-bottom:0; white-space:nowrap;}
+    .index-rail nav ul{display:flex; gap:18px;}
+    .index-rail nav li{margin-bottom:0;}
+    .index-rail .stamp{display:none;}
+    .main{padding:0 20px;}
+    .hero{padding:48px 0 40px;}
+    .record, .edu-item{grid-template-columns:1fr; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Index rail: signature element, echoes a document/ledger table of contents -->
+  <aside class="index-rail">
+    <div>
+      <div class="brand">MFH / Dosir</div>
+      <nav>
+        <ul>
+          <li><a href="#tentang"><span class="num">01</span>Tentang</a></li>
+          <li><a href="#pengalaman"><span class="num">02</span>Pengalaman</a></li>
+          <li><a href="#organisasi"><span class="num">03</span>Organisasi</a></li>
+          <li><a href="#pendidikan"><span class="num">04</span>Pendidikan</a></li>
+          <li><a href="#kompetensi"><span class="num">05</span>Kompetensi</a></li>
+          <li><a href="#galeri"><span class="num">06</span>Galeri</a></li>
+          <li><a href="#kontak"><span class="num">07</span>Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="stamp">
+      REV. 2026<br>
+      YOGYAKARTA, ID
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="hero reveal">
+      <div class="eyebrow">Portofolio — Berkas Pribadi</div>
+      <h1>M. Fadhlan Hasan</h1>
+      <p class="role">Mahasiswa Manajemen Bisnis dengan pengalaman di operasional ritel dan administrasi organisasi — terbiasa mengelola dokumentasi, koordinasi lintas divisi, dan komunikasi dengan pemangku kepentingan.</p>
+      <div class="meta-row">
+        <span>Universitas Gadjah Mada</span>
+        <span>Sleman, Indonesia</span>
+        <span>Angkatan 2023 · Perkiraan lulus 2027</span>
+      </div>
+      <div class="cta-row">
+        <a href="#pengalaman" class="btn primary">Lihat Pengalaman</a>
+        <a href="#kontak" class="btn ghost">Hubungi Saya</a>
+      </div>
+    </header>
+
+    <section id="tentang" class="about reveal">
+      <div class="section-head"><span class="tag">01</span><h2>Tentang</h2></div>
+      <p>Saya adalah mahasiswa Manajemen Bisnis di Universitas Gadjah Mada yang sedang mempersiapkan diri untuk jenjang karier ke depan. Selama masa studi, saya aktif terlibat dalam organisasi kemahasiswaan dengan fokus pada bidang administrasi dan kesekretariatan — mulai dari pengelolaan dokumen resmi, notulensi rapat, hingga koordinasi dengan pihak eksternal.</p>
+      <p>Di luar organisasi, saya juga memperoleh pengalaman langsung di dunia kerja melalui magang sebagai Supervisor di sektor ritel omnichannel, di mana saya menangani pemenuhan pesanan lintas kanal penjualan, optimasi stok, dan layanan pelanggan pada periode puncak penjualan.</p>
+    </section>
+
+    <section id="pengalaman" class="reveal">
+      <div class="section-head"><span class="tag teal">02</span><h2>Pengalaman Kerja</h2></div>
+
+      <div class="record">
+        <div class="when">Supervisor Intern<br>CV. Chandra Perdana Abadi<br>Bandar Lampung</div>
+        <div>
+          <ul>
+            <li><b>Manajemen Ritel Omnichannel:</b> menjalankan pemenuhan pesanan harian dan dukungan operasional lintas kanal penjualan (WhatsApp, Shopee, Grab), termasuk membantu siaran live shopping untuk meningkatkan keterlibatan pelanggan digital.</li>
+            <li><b>Optimasi Inventaris & Stok:</b> memantau replenishment stok, mengelola rotasi produk mudah rusak, dan menjaga standar visual merchandising agar ketersediaan produk terjaga dan stockout diminimalkan.</li>
+            <li><b>Layanan Pelanggan & Logistik Musim Puncak:</b> mengawasi titik layanan pelanggan dan logistik antrean internal selama periode volume tinggi (musim puncak Ramadan) untuk menjaga kelancaran operasional toko.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="organisasi" class="reveal">
+      <div class="section-head"><span class="tag">03</span><h2>Pengalaman Organisasi</h2></div>
+
+      <div class="record">
+        <div class="when">Jan 2025 – Des 2025<br>Sleman, Indonesia</div>
+        <div>
+          <span class="role-tag">Wakil Manajer Administrasi & Keuangan</span>
+          <div class="who">Ikatan Keluarga Mahasiswa Manajemen (IKAMMA) FEB UGM</div>
+          <div class="org-desc">Organisasi kemahasiswaan program studi Manajemen, Fakultas Ekonomika dan Bisnis UGM, berdiri sejak 1984, dengan nilai kekeluargaan, profesionalisme, integritas, dan pengetahuan.</div>
+          <ul>
+            <li>Mengawasi dokumentasi internal, mengelola arsip organisasi, dan memastikan alur kerja administratif berjalan lancar di seluruh kegiatan IKAMMA.</li>
+            <li>Memimpin dan membina tim staf di dalam biro.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="record">
+        <div class="when">Jan 2025 – Agu 2025<br>DI Yogyakarta</div>
+        <div>
+          <span class="role-tag">Senior Staff Kesekretariatan</span>
+          <div class="who">THE 19th Management's Event</div>
+          <div class="org-desc">Rangkaian acara tahunan terbesar Departemen Manajemen FEB UGM, terdiri dari IDEAS, GMBCC, dan EXPOSURE.</div>
+          <ul>
+            <li>Berkolaborasi dengan tim kesekretariatan mengelola korespondensi resmi dan dokumentasi administratif lintas divisi internal maupun pihak eksternal di seluruh fase acara.</li>
+            <li>Mengoordinasikan penyusunan, pelacakan, dan distribusi surat resmi, proposal, serta dokumen kemitraan kepada sponsor dan pemangku kepentingan.</li>
+            <li>Turut mencatat notulensi rapat dan menjaga sistem pengarsipan digital yang terstruktur untuk mendukung komunikasi lintas fungsi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="record">
+        <div class="when">Sep 2023 – Nov 2024<br>Sleman, Indonesia</div>
+        <div>
+          <span class="role-tag">Staff Biro Kesekretariatan</span>
+          <div class="who">Badan Eksekutif Mahasiswa (BEM) FEB UGM</div>
+          <div class="org-desc">Organisasi eksekutif kemahasiswaan yang melayani kebutuhan mahasiswa, fakultas, komunitas, dan bangsa di lingkup FEB UGM.</div>
+          <ul>
+            <li>Mengelola dokumentasi internal, menjaga keakuratan notulensi rapat, mengatur korespondensi, dan memastikan komunikasi antar-departemen berjalan lancar.</li>
+            <li>Menjadi Direktur Proyek untuk empat rapat besar organisasi, mengoordinasikan perencanaan, logistik, dan pelaksanaan agar setiap acara berjalan efisien.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="record">
+        <div class="when">Jun 2024 – Agu 2024<br>Sleman, Indonesia</div>
+        <div>
+          <span class="role-tag">Fasilitator</span>
+          <div class="who">PIONIR SIMFONI</div>
+          <div class="org-desc">Acara sosialisasi dan inisiasi bagi mahasiswa baru Fakultas Ekonomika dan Bisnis UGM.</div>
+          <ul>
+            <li>Menyambut dan membimbing mahasiswa baru di awal perjalanan akademik mereka di FEB UGM.</li>
+            <li>Memperkenalkan lingkungan fakultas, budaya akademik, organisasi kemahasiswaan, dan sistem pendukung agar mahasiswa baru merasa termasuk dan siap.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendidikan" class="reveal">
+      <div class="section-head"><span class="tag teal">04</span><h2>Pendidikan</h2></div>
+
+      <div class="edu-item">
+        <div class="when">Jul 2023 – Agu 2027<br>(Perkiraan)</div>
+        <div>
+          <div class="school">Universitas Gadjah Mada</div>
+          <div class="degree">Sarjana Manajemen Bisnis · Sleman, Indonesia</div>
+          <div class="gpa">IPK 3.70 / 4.00</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="when">Sekolah Menengah Atas</div>
+        <div>
+          <div class="school">MAN Insan Cendekia OKI</div>
+          <div class="degree">Indonesia</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kompetensi" class="reveal">
+      <div class="section-head"><span class="tag">05</span><h2>Kompetensi</h2></div>
+      <div class="skills-grid">
+        <div class="skill-card"><b>Administrasi</b>Manajemen dokumentasi & arsip resmi</div>
+        <div class="skill-card"><b>Komunikasi</b>Koordinasi dengan pemangku kepentingan eksternal</div>
+        <div class="skill-card"><b>Kepemimpinan</b>Membina dan memimpin tim staf</div>
+        <div class="skill-card"><b>Manajemen Acara</b>Perencanaan, logistik, dan eksekusi kegiatan</div>
+        <div class="skill-card"><b>Operasional Ritel</b>Manajemen inventaris & layanan pelanggan omnichannel</div>
+        <div class="skill-card"><b>Notulensi</b>Pencatatan rapat & sistem pengarsipan terstruktur</div>
+      </div>
+      <div class="achievement">
+        <span class="when">2025</span>
+        Modul yang diselesaikan: <b>Green Jobs Training</b> oleh Coca-Cola Europacific Partners Indonesia.
+      </div>
+    </section>
+
+    <section id="kontak" class="reveal">
+      <div class="section-head"><span class="tag teal">07</span><h2>Kontak</h2></div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:email-kamu@example.com">
+          <div class="label">Email</div>
+          <div class="value">email-kamu@example.com</div>
+        </a>
+        <a class="contact-card" href="https://linkedin.com/in/username-kamu" target="_blank" rel="noopener">
+          <div class="label">LinkedIn</div>
+          <div class="value">linkedin.com/in/username-kamu</div>
+        </a>
+        <a class="contact-card" href="https://wa.me/62xxxxxxxxxxx" target="_blank" rel="noopener">
+          <div class="label">WhatsApp</div>
+          <div class="value">+62 xxx-xxxx-xxxx</div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 M. Fadhlan Hasan. Dibuat dengan HTML, CSS, dan JS murni.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Scroll-reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+
+  // Active link highlight in index rail
+  const navLinks = document.querySelectorAll('.index-rail nav a');
+  const sections = document.querySelectorAll('main section, main header');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      if(!id) return;
+      const link = document.querySelector(`.index-rail nav a[href="#${id}"]`);
+      if(!link) return;
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
